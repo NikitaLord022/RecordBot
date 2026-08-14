@@ -1,0 +1,43 @@
+# Секреты — НИКОГДА не коммитим
+.env
+*.env
+!.env.example
+webapp/.env
+
+# Google service account credentials
+*-credentials.json
+service-account*.json
+google*.json
+credentials*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# База данных (создаётся при запуске) — в любой папке, включая WAL-файлы
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Node / фронт
+webapp/node_modules/
+webapp/dist/
+*.tsbuildinfo
+
+# IDE
+.idea/
+.vscode/
+
+# Логи и временное
+*.log
+logs/
+*.tmp
+
+# OS
+.DS_Store
+Thumbs.db

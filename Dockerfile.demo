@@ -1,0 +1,28 @@
+# Демо-деплой (Railway/Fly): только бот в режиме polling, без Mini App.
+# WEBAPP_ENABLED=false → фронт не нужен, node-стадию пропускаем — сборка быстрее
+# и не падает из-за фронта. Основной Dockerfile оставлен для премиум (Mini App).
+FROM python:3.13-slim
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+WORKDIR /app
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends tzdata \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+COPY . .
+
+# Непривилегированный пользователь; data/logs пишутся в рантайме.
+RUN useradd --create-home --uid 10001 appuser \
+    && mkdir -p /app/data /app/logs \
+    && chown -R appuser:appuser /app/data /app/logs
+USER appuser
+
+CMD ["python", "bot.py"]

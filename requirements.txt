@@ -1,0 +1,12 @@
+python-telegram-bot[job-queue]==22.7
+python-dotenv==1.0.1
+PyYAML==6.0.2
+aiosqlite==0.20.0
+tzdata==2024.2
+fastapi>=0.115
+uvicorn[standard]>=0.34
+pydantic>=2.10
+
+# Google Sheets (опционально; используется, только если задан GOOGLE_SHEET_ID)
+gspread==6.1.4
+google-auth==2.35.0

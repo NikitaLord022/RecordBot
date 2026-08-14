@@ -1,0 +1,24 @@
+services:
+  bot:
+    build: .
+    container_name: demo-business-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - TZ=${TZ:-Asia/Irkutsk}
+    # Порт нужен ТОЛЬКО для Mini App (WEBAPP_ENABLED=true). Для базового бота
+    # (только polling) его можно убрать — наружу ничего не слушает.
+    ports:
+      - "${API_PORT:-8080}:8080"
+    volumes:
+      # Именованные volume'ы: переживают пересборку и принадлежат непривилегированному
+      # пользователю образа (запись БД/логов работает без правки прав на хосте).
+      - bot_data:/app/data
+      - bot_logs:/app/logs
+      # Конфиг студии монтируется с хоста только на чтение.
+      - ./config:/app/config:ro
+
+volumes:
+  bot_data:
+  bot_logs:
